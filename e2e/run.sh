@@ -11,6 +11,7 @@
 #   echo 'DATABASE_URL=postgresql://postgres:test@e2e-pg:5432/shots_e2e?sslmode=disable' > /tmp/e2e.env
 #   DB_NETWORK=e2e-db e2e/run.sh shots /tmp/e2e.env
 # KEEP=1 leaves the stand up (names printed) for manual cases. SHOTS_DIR=<dir> saves the sign-in screen there.
+# RESULTS_DIR=<dir> receives Playwright's test-results (traces and page snapshots of failed tests).
 #
 # The browser joins the product container's network namespace (`--network container:`), so no proxy, DNS or
 # host port.
@@ -55,6 +56,10 @@ done
 docker run --rm --init --ipc=host \
   --network "container:$TAG-web" \
   -e BASE_URL=http://127.0.0.1:3000 -e ADMIN_TOKEN="$TOKEN" -e CI=1 ${SHOTS_DIR:+-e SHOTS_DIR=/shots -v "$SHOTS_DIR":/shots} \
+  ${RESULTS_DIR:+-v "$RESULTS_DIR":/results} \
   -v "$HERE":/src:ro \
   "$PLAYWRIGHT" \
-  bash -c 'cp -r /src /tmp/e2e && cd /tmp/e2e && npm ci --no-audit --no-fund && npx playwright test'
+  bash -c 'cp -r /src /tmp/e2e && cd /tmp/e2e && npm ci --no-audit --no-fund || exit 1
+    rc=0; npx playwright test || rc=$?
+    if [ -d /results ] && [ -d test-results ]; then cp -r test-results/. /results/; fi
+    exit $rc'

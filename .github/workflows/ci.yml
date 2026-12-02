@@ -84,4 +84,12 @@ jobs:
           # Over TCP: the image's first-start server listens on its socket only, then restarts.
           for _ in $(seq 30); do docker exec e2e-pg pg_isready -h 127.0.0.1 -U postgres -d shots_e2e && break; sleep 1; done
           echo 'DATABASE_URL=postgresql://postgres:test@e2e-pg:5432/shots_e2e?sslmode=disable' > "$RUNNER_TEMP/e2e.env"
-          DB_NETWORK=e2e-db e2e/run.sh shots "$RUNNER_TEMP/e2e.env"
+          mkdir -p "$RUNNER_TEMP/e2e-results" && chmod 777 "$RUNNER_TEMP/e2e-results"
+          RESULTS_DIR="$RUNNER_TEMP/e2e-results" DB_NETWORK=e2e-db e2e/run.sh shots "$RUNNER_TEMP/e2e.env"
+      - name: e2e results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-results
+          path: ${{ runner.temp }}/e2e-results
+          retention-days: 7
