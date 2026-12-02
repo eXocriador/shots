@@ -13,6 +13,11 @@ updates:
       npm:
         patterns: ["*"]
         exclude-patterns: ["playwright*", "@playwright/*"]
+        update-types: [minor, patch]
+    # Node 24 is the runtime (engines, Dockerfile): its types follow it, not the newest Node.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /e2e
     schedule:
@@ -23,7 +28,11 @@ updates:
       e2e:
         patterns: ["*"]
         exclude-patterns: ["playwright*", "@playwright/*"]
-  # Dockerfile (node, dbmate).
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+  # Dockerfile (node, dbmate). Node stays on its LTS line: a new major is a deliberate move.
   - package-ecosystem: docker
     directory: /
     schedule:
@@ -31,7 +40,11 @@ updates:
     groups:
       docker:
         patterns: ["*"]
-  # docker-compose.yml (postgres). The CI service image follows by hand.
+    ignore:
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+  # docker-compose.yml (postgres). The CI service image follows by hand. A Postgres major needs a dump and restore
+  # of existing data, so it is never a routine bump.
   - package-ecosystem: docker-compose
     directory: /
     schedule:
@@ -39,6 +52,9 @@ updates:
     groups:
       compose:
         patterns: ["*"]
+    ignore:
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker
     directory: /browser
     schedule:
