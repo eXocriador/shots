@@ -1,0 +1,6 @@
+{
+  "products": [
+    { "id": "home", "name": "Home page", "hosts": ["example.com", "www.example.com"] },
+    { "id": "docs", "name": "Docs", "hosts": ["docs.example.com"] }
+  ]
+}

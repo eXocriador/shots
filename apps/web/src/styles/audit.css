@@ -1,0 +1,52 @@
+/* The live audit under a shot. */
+.audit {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+.audit-more {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.audit-more summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--text-secondary);
+  border-radius: 6px;
+  transition: color var(--motion-hover) var(--motion-ease-out);
+}
+.audit-more summary:hover {
+  color: var(--text-primary);
+}
+.audit-more summary:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+.audit-more ul {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.audit-more[open] ul {
+  animation: s-screen var(--motion-enter) var(--motion-ease-out);
+}
+.audit-more b {
+  margin-right: 6px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.audit-more small {
+  display: block;
+  color: var(--text-secondary);
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+@media (prefers-reduced-motion: reduce) {
+  .audit-more[open] ul {
+    animation: none;
+  }
+  .audit-more summary {
+    transition: none;
+  }
+}

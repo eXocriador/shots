@@ -1,0 +1,16 @@
+{
+  "name": "@shots/contract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The HTTP contract of shots: types and constants shared by the API, the web app and scripts.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

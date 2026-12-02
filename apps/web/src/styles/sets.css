@@ -1,0 +1,109 @@
+/* ── Sets ── */
+.sets {
+  width: 100%;
+  max-width: 1240px;
+  padding: 24px 32px 40px;
+}
+.shd {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 12px;
+}
+.shd h1 {
+  flex: 1;
+}
+.sets section {
+  margin-top: 28px;
+}
+.srow,
+.shead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1.5fr) 132px 132px;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.shead {
+  padding-top: 0;
+  color: var(--text-tertiary);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.srow {
+  min-height: 54px;
+  transition: background-color var(--motion-hover) var(--motion-ease-out);
+}
+.srow:hover {
+  background: color-mix(in srgb, var(--surface-raised) 60%, transparent);
+}
+.sname {
+  justify-self: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  font-weight: 700;
+}
+.sname:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.svar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.spages,
+.slast {
+  color: var(--text-secondary);
+}
+.vbar .print {
+  white-space: nowrap;
+}
+.setsheet {
+  padding: 12px 32px 40px;
+}
+.setsheet .edge {
+  align-items: center;
+}
+/* The editor is the Shoot form with a list of pages. */
+.pgs {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+}
+.pg {
+  display: grid;
+  min-height: 44px;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px 4px 12px;
+  animation: s-screen var(--motion-panel) var(--motion-ease-out) backwards;
+}
+.pgs + .two,
+.pgs + [role='alert'] {
+  margin-top: 8px;
+}
+.pg + .pg {
+  border-top: 1px solid var(--line);
+}
+.pg b {
+  margin-right: 8px;
+  font-weight: 700;
+}
+.pg .pgpath {
+  margin-right: 4px;
+}
+.savebar {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.savebar .go {
+  flex: 1;
+  margin-top: 0;
+}

@@ -1,0 +1,178 @@
+/* ── film and frames ── */
+.film {
+  --under: var(--surface-film);
+  border-radius: 6px;
+  background: var(--surface-film);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+.edge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin-bottom: 10px;
+}
+.edge .tgt {
+  font-size: 15px;
+}
+.fr {
+  position: relative;
+  display: inline-flex;
+  width: min-content;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 5px;
+  transition:
+    translate var(--motion-hover) var(--motion-ease-out),
+    scale var(--motion-press) var(--motion-ease-out);
+}
+a.fr:hover {
+  translate: 0 -2px;
+}
+a.fr:active {
+  scale: 0.985;
+}
+.pic {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--r);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--surface-raised) 45%, transparent);
+  outline: 1px solid var(--line-strong);
+  outline-offset: -1px;
+  transition: outline-color var(--motion-hover) var(--motion-ease-out);
+}
+a.fr:hover .pic,
+a.big:hover .pic {
+  outline-color: var(--text-tertiary);
+}
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  scale: 1.02;
+  transition:
+    opacity var(--motion-sheet) var(--motion-ease-out),
+    scale var(--motion-sheet) var(--motion-ease-out);
+}
+[data-loaded] > .pic .art {
+  opacity: 1;
+  scale: 1;
+}
+.crop {
+  --c: var(--text-tertiary);
+  position: absolute;
+  inset: 7px;
+  z-index: 1;
+  background-image:
+    linear-gradient(var(--c) 0 0), linear-gradient(var(--c) 0 0), linear-gradient(var(--c) 0 0), linear-gradient(var(--c) 0 0), linear-gradient(var(--c) 0 0),
+    linear-gradient(var(--c) 0 0), linear-gradient(var(--c) 0 0), linear-gradient(var(--c) 0 0);
+  background-position:
+    0 0,
+    0 0,
+    100% 0,
+    100% 0,
+    0 100%,
+    0 100%,
+    100% 100%,
+    100% 100%;
+  background-size:
+    11px 1.5px,
+    1.5px 11px,
+    11px 1.5px,
+    1.5px 11px,
+    11px 1.5px,
+    1.5px 11px,
+    11px 1.5px,
+    1.5px 11px;
+  background-repeat: no-repeat;
+  transition: opacity var(--motion-panel) var(--motion-ease-out);
+}
+.fr[data-s='running'] .crop {
+  --c: var(--accent);
+}
+.fr[data-s='missing'] .crop {
+  opacity: 0.4;
+}
+[data-loaded] > .pic .crop {
+  opacity: 0;
+}
+.fr[data-s='running'] .pic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent calc(100% - 56px), color-mix(in srgb, var(--accent) 20%, transparent) calc(100% - 2px), var(--accent) calc(100% - 2px));
+  transform: translateY(-100%);
+  animation: sweep 1.5s var(--motion-ease-in-out) infinite;
+}
+.pic.full::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 26%;
+  background: linear-gradient(transparent, var(--under));
+}
+.cap {
+  display: flex;
+  min-height: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-stretch: 84%;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  line-height: 16px;
+}
+/* A shot that differs from the one before it: an amber corner on the frame and the word in the caption. */
+.chgm {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: min(18px, 22%);
+  aspect-ratio: 1;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  animation: s-rise var(--motion-enter) var(--motion-ease-out) backwards;
+}
+.cap .chg {
+  color: var(--accent);
+  font-weight: 650;
+}
+.cap .st {
+  margin-left: auto;
+  color: var(--text-tertiary);
+}
+.fr[data-s='running'] .st {
+  color: var(--accent);
+}
+/* A pinned shot is ringed with a grease pencil, as on a contact sheet. */
+.pencil {
+  position: absolute;
+  top: -10px;
+  left: -5%;
+  z-index: 2;
+  width: 110%;
+  /* The picture plus 10 px each way; the caption below takes --cap of the frame. */
+  height: calc(100% - var(--cap, 22px) + 20px);
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 0.9;
+}
+.pencil path {
+  stroke-dasharray: 1;
+  animation: draw 560ms var(--motion-ease-in-out) backwards;
+}

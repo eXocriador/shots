@@ -1,0 +1,20 @@
+# packages/* are shared libraries (the HTTP contract); apps/* assemble them.
+# Only apps/api/src/env.ts reads process.env.
+packages:
+  - 'packages/*'
+  - 'apps/*'
+
+# Copy packages out of the store instead of hard-linking them: a store shared between users then never needs a
+# chmod on a file another user owns.
+packageImportMethod: copy
+
+# esbuild installs its binary in a postinstall script; without this, build.mjs, vite and vitest fail at start.
+allowBuilds:
+  esbuild: true
+
+# Supply chain: a version is installed only after it has been public for 7 days.
+minimumReleaseAge: 10080
+# A transitive dependency never comes from a git URL or a tarball, only from the registry.
+blockExoticSubdeps: true
+# A package whose new version drops the provenance or trusted publishing its earlier versions had is refused.
+trustPolicy: no-downgrade

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "./ui/tokens.css";
+@import "./ui/parts.css";
+@import "./shots.css";
+/* The screens, in cascade order: a later file may override an earlier one (narrow.css overrides them all on a phone). */
+@import "./styles/chrome.css";
+@import "./styles/film.css";
+@import "./styles/shoot.css";
+@import "./styles/gallery.css";
+@import "./styles/viewer.css";
+@import "./styles/queue.css";
+@import "./styles/sets.css";
+@import "./styles/account.css";
+@import "./styles/narrow.css";
+@import "./styles/motion.css";
+@import "./styles/audit.css";
+
+@theme {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+}

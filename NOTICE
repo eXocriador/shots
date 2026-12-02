@@ -1,0 +1,16 @@
+shots
+Copyright (c) 2026 eXocriador. Licensed under the MIT License (LICENSE).
+
+This repository includes or ships third-party work under its own licence:
+
+- Archivo font (apps/web/src/fonts/archivo-latin.woff2), Copyright 2020 The Archivo Project Authors
+  (https://github.com/Omnibus-Type/Archivo). SIL Open Font License 1.1: apps/web/public/fonts/OFL.txt.
+
+Used as dependencies, not modified and not copied into this repository:
+
+- axe-core (https://github.com/dequelabs/axe-core), Mozilla Public License 2.0. Injected unmodified into the
+  pages of an audit run.
+- Playwright and the browsers of the official Playwright image (https://github.com/microsoft/playwright),
+  Apache License 2.0; the browsers carry their own licences.
+- Every npm package the web app ships to the browser is listed with its licence text in
+  /third-party-licenses.txt, generated at image build (scripts/notices.mjs).

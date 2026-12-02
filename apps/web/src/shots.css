@@ -1,0 +1,63 @@
+/* shots: the face of the screens. Shots lie on black film strips in both themes (a `data-theme="dark"` island),
+   captions are edge print in the accent amber, titles are the wide cut of Archivo. Durations come from the scale in
+   ui/parts.css. The screens' own rules are in styles/, imported in order by styles.css. */
+
+@font-face {
+  font-family: Archivo;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: block;
+  src: url('./fonts/archivo-latin.woff2') format('woff2');
+}
+
+:root {
+  --flash: 0.9;
+}
+:root[data-theme='dark'] {
+  --flash: 0.4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --flash: 0.4;
+  }
+}
+
+.app {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.app h1 {
+  font-size: 34px;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  outline: none;
+}
+.spacer {
+  flex: 1;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.tgt b {
+  font-weight: 700;
+}
+.print {
+  font-size: 12.5px;
+  font-stretch: 82%;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+/* On the black film the amber itself; off it, the amber as words (`accent-ink`). */
+.film .print {
+  color: var(--accent);
+}
+.pop {
+  animation: s-rise var(--motion-enter) var(--motion-ease-out) backwards;
+}

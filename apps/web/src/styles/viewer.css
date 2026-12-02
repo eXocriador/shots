@@ -1,0 +1,302 @@
+/* ── Viewer ── */
+.viewer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.vbar {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.app .vbar h1 {
+  font-size: 26px;
+  font-weight: 450;
+  overflow-wrap: anywhere;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tg {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 6px;
+  background: var(--surface-chip);
+  font-size: 12.5px;
+  font-stretch: 88%;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.vact {
+  display: flex;
+  gap: 8px;
+}
+.vact [aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.tg.chg {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--accent-ink);
+}
+.vstage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-bottom: 32px;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* Above the picture: the page's variants, this variant's history, and how to compare. */
+.vtools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 16px 28px 0;
+}
+.vvars {
+  display: flex;
+  gap: 4px;
+}
+.vv {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-hover) var(--motion-ease-out),
+    border-color var(--motion-hover) var(--motion-ease-out),
+    color var(--motion-hover) var(--motion-ease-out),
+    scale var(--motion-press) var(--motion-ease-out);
+}
+.vv span {
+  font-stretch: 88%;
+  font-weight: 500;
+}
+.vv i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.vv:not([aria-current]) i {
+  background: var(--accent);
+}
+.vv:hover {
+  border-color: var(--line-strong);
+  color: var(--text-primary);
+}
+.vv:active {
+  scale: 0.97;
+}
+.vv[aria-current] {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.vhist {
+  display: flex;
+  align-items: center;
+}
+.vwhen {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-radius: var(--radius-control);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-hover) var(--motion-ease-out),
+    scale var(--motion-press) var(--motion-ease-out);
+}
+button.vwhen:hover,
+button.vwhen[data-state='open'] {
+  background: var(--surface-lift);
+}
+button.vwhen:active {
+  scale: 0.97;
+}
+.vwhen em {
+  color: var(--text-tertiary);
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 500;
+}
+.vwhen.lone-when {
+  padding: 0;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.cmp {
+  display: none;
+}
+.cmpw {
+  margin-left: auto;
+}
+/* Keyed by shot and mode: a switch of either replays the picture alone. */
+.panes {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 28px;
+  padding: 16px 28px 0;
+  animation: s-screen var(--motion-panel) var(--motion-ease-out) backwards;
+}
+.panes[data-mode='pair'] {
+  grid-template-columns: 1fr 1fr;
+}
+.nodiff {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+/* A shot is never drawn wider than it was taken. */
+.pane {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--w);
+}
+.ph {
+  display: flex;
+  min-height: 20px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin-bottom: 10px;
+}
+.ph h2 {
+  color: var(--accent);
+  font-size: 13px;
+  font-stretch: 84%;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.when {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.big {
+  position: relative;
+  display: block;
+}
+.big .pic {
+  width: 100%;
+}
+/* Slider: the previous shot lies over the new one up to the handle. */
+.split .art {
+  opacity: 1;
+  scale: 1;
+}
+.split .under {
+  clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}
+.split .handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+/* The grip stays in view on a tall page. */
+.split .handle::after {
+  content: '';
+  position: sticky;
+  top: 44vh;
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin-left: -13px;
+  border-radius: 50%;
+  background: var(--accent) linear-gradient(90deg, transparent 9px, var(--on-accent) 9px 11px, transparent 11px 17px, var(--on-accent) 17px 19px, transparent 19px);
+  background-size: 100% 10px;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+}
+.split input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: pan-y;
+}
+.split:has(input:focus-visible) .handle::after {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+.vr {
+  top: -10px;
+  left: -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  stroke-width: 0.55;
+}
+/* Unpinned, the ring is gone entirely: a round cap would leave a dot at the start of an undrawn path. */
+.vr {
+  opacity: 0;
+  transition: opacity var(--motion-hover) var(--motion-ease-out);
+}
+.pinned .vr {
+  opacity: 1;
+}
+.vr path {
+  animation: none;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 560ms var(--motion-ease-in-out);
+}
+.pinned .vr path {
+  stroke-dashoffset: 0;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.facts em {
+  margin-right: 6px;
+  color: var(--text-secondary);
+  font-style: normal;
+}
+.facts .warn {
+  font-weight: 700;
+}
+.facts .warn::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--critical);
+}
+.lone {
+  padding: 24px 28px;
+}

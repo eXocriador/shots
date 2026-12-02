@@ -1,0 +1,92 @@
+# Quick start: cp .env.example .env, fill POSTGRES_PASSWORD, BROWSER_PATH, SESSION_SECRET, ADMIN_TOKEN and API_KEY,
+# then `docker compose up --build`. Open http://localhost:3000 (the address in SITE_URL) and sign in with ADMIN_TOKEN. Behind a reverse proxy with TLS, set SITE_URL and
+# SECURE_COOKIE=true, and keep /mcp off the public route.
+
+name: shots
+
+networks:
+  # web ↔ postgres only.
+  db:
+    internal: true
+  # web ↔ browser only: the run-server endpoint is remote control of a browser.
+  browser:
+    internal: true
+  # The browser's way out to the sites it shoots, and the published port of web.
+  egress: {}
+
+volumes:
+  pgdata: {}
+  data: {}
+
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: shots
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: shots
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [db]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "shots"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Applies db/migrations, then exits; web starts after it.
+  migrate:
+    build: .
+    image: shots
+    command: ["dbmate", "--no-dump-schema", "--wait", "-d", "db/migrations", "up"]
+    environment:
+      DATABASE_URL: postgresql://shots:${POSTGRES_PASSWORD}@postgres:5432/shots?sslmode=disable
+    networks: [db]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  browser:
+    build:
+      context: .
+      dockerfile: browser/Dockerfile
+    image: shots-browser
+    restart: unless-stopped
+    command: ["playwright", "run-server", "--port", "3000", "--host", "0.0.0.0", "--path", "/${BROWSER_PATH:?set BROWSER_PATH in .env}"]
+    init: true
+    shm_size: 1gb
+    networks: [browser, egress]
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  web:
+    build: .
+    image: shots
+    restart: unless-stopped
+    init: true
+    # Runs in hand get 25 s to finish on SIGTERM.
+    stop_grace_period: 30s
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://shots:${POSTGRES_PASSWORD}@postgres:5432/shots?sslmode=disable
+      BROWSER_WS: ws://browser:3000/${BROWSER_PATH}
+      DATA_DIR: /app/data
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - data:/app/data
+      # With PRODUCTS_FILE=/app/products.json in .env:
+      # - ./products.json:/app/products.json:ro
+    networks: [db, browser, egress]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      browser:
+        condition: service_started
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

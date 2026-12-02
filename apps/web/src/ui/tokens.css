@@ -1,0 +1,102 @@
+/* The product's palette and scales. Role names, never hues: `--critical`, not `--red`. */
+
+@theme inline {
+  --color-page: var(--surface-page);
+  --color-sunken: var(--surface-sunken);
+  --color-raised: var(--surface-raised);
+  --color-lift: var(--surface-lift);
+  --color-chip: var(--surface-chip);
+  --color-scrim: var(--surface-scrim);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  /* `ink-muted` is for "off" marks only, never for words a person reads. */
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-tertiary: var(--text-tertiary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-ink: var(--accent-ink);
+  --color-film: var(--surface-film);
+  --color-on-accent: var(--on-accent);
+  --color-focus: var(--focus);
+
+  --color-ok: var(--ok);
+  --color-caution: var(--caution);
+  --color-critical: var(--critical);
+  --color-on-critical: var(--on-critical);
+}
+
+@theme {
+  /* Controls (buttons, inputs, menu items) and surfaces (cards, dialogs, menus). */
+  --radius-control: 0.5rem;
+  --radius-surface: 0.75rem;
+
+  --shadow-raised: 0 1px 2px light-dark(rgb(60 45 20 / 0.06), rgb(0 0 0 / 0.32));
+  --shadow-card: 0 1px 2px light-dark(rgb(60 45 20 / 0.08), rgb(0 0 0 / 0.3)),
+    0 6px 16px light-dark(rgb(60 45 20 / 0.06), rgb(0 0 0 / 0.2));
+  --shadow-float: 0 4px 12px light-dark(rgb(60 45 20 / 0.08), rgb(0 0 0 / 0.32)),
+    0 16px 40px light-dark(rgb(60 45 20 / 0.1), rgb(0 0 0 / 0.4));
+  --shadow-modal: 0 8px 24px light-dark(rgb(60 45 20 / 0.1), rgb(0 0 0 / 0.36)),
+    0 32px 80px light-dark(rgb(60 45 20 / 0.12), rgb(0 0 0 / 0.5));
+}
+
+/* The theme is this attribute, set by public/theme.js before first paint and by ui/theme.ts.
+   Never `style.colorScheme`: the build replaces light-dark() with variables that only a
+   `color-scheme` declared in CSS switches. No attribute follows the system. */
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme='light'],
+[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'],
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* On every themed element, not only :root: a token resolves where it is declared, so a nested
+   island of the other theme needs its own copy. */
+:root,
+[data-theme] {
+  --surface-page: light-dark(#ecedef, #141517);
+  --surface-sunken: light-dark(#dfe1e4, #0c0c0d);
+  --surface-raised: light-dark(#fbfbfc, #1e2023);
+  --surface-lift: light-dark(#f1f2f4, #282a2e);
+  --surface-chip: light-dark(#dcdfe3, #2f3237);
+  --surface-scrim: light-dark(rgb(18 19 22 / 0.4), rgb(0 0 0 / 0.6));
+  /* Film: the strip shots lie on, black in both themes. */
+  --surface-film: #09090a;
+
+  --line: light-dark(rgb(20 22 28 / 0.12), rgb(255 255 255 / 0.1));
+  --line-strong: light-dark(rgb(20 22 28 / 0.26), rgb(255 255 255 / 0.2));
+
+  --text-primary: light-dark(#121316, #eeeef0);
+  --text-secondary: light-dark(#474c55, #abafb6);
+  --text-tertiary: light-dark(#5b616b, #8f949c);
+  --text-muted: light-dark(#b3b8bf, #4a4e55);
+
+  /* Amber of film edge print: a fill in both themes. As text or a line it is `accent-ink`. */
+  --accent: #ffb000;
+  --accent-bright: #ffc640;
+  --accent-ink: light-dark(#7a4d00, #ffb000);
+  --on-accent: #15120a;
+  --focus: var(--accent-ink);
+
+  --ok: light-dark(#13602f, #34c56b);
+  --caution: light-dark(#824500, #f0a431);
+  --critical: light-dark(#a01a1a, #f98585);
+  --on-critical: light-dark(#ffffff, #15120a);
+}
+
+@layer base {
+  body,
+  [data-theme] {
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+  }
+}

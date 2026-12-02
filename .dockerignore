@@ -1,0 +1,18 @@
+# Only what the two Dockerfiles read goes into the build context: sources, manifests, the lockfile, the licence.
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+.git
+.github
+.env
+.env.*
+data
+docs
+# Playwright e2e runs in its own container (e2e/run.sh), never in the image.
+e2e
+test-results
+playwright-report
+*.md
+!apps/web/src/ui/README.md
+docker-compose.yml
+products.example.json

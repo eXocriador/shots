@@ -1,0 +1,14 @@
+/* ── Account ── */
+.account {
+  display: grid;
+  width: 100%;
+  max-width: 760px;
+  align-content: start;
+  gap: 32px;
+  padding: 24px 32px 48px;
+}
+.account h2 {
+  font-size: 19px;
+  font-stretch: 112%;
+  font-weight: 750;
+}

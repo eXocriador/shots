@@ -1,0 +1,280 @@
+@media (max-width: 640px) {
+  .app h1 {
+    font-size: 28px;
+  }
+  .hd {
+    height: 52px;
+    padding: 0 16px;
+  }
+  .nav {
+    display: none;
+  }
+  .tabbar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: grid;
+    flex: none;
+    height: calc(60px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(4, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--line);
+    background: var(--surface-raised);
+  }
+  .tabbar .nl {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 0;
+    font-size: 12px;
+  }
+  .tabbar .nl svg {
+    width: 20px;
+    height: 20px;
+  }
+  .tabbar .nl[aria-current] {
+    color: var(--accent-ink);
+  }
+  .tabbar .cnt {
+    position: absolute;
+    top: 5px;
+    left: calc(50% + 10px);
+    min-width: 17px;
+    height: 17px;
+    padding: 0 5px;
+    font-size: 11px;
+  }
+
+  .shoot {
+    --k: 0.17;
+    display: block;
+  }
+  .form {
+    padding: 20px 16px 24px;
+    border-right: 0;
+  }
+  .two {
+    grid-template-columns: 1fr;
+  }
+  /* The main button stays above the tab bar while the form scrolls under it. */
+  .form > .go,
+  .savebar {
+    position: sticky;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    z-index: 4;
+    box-shadow:
+      0 0 0 8px var(--surface-page),
+      0 -18px 16px 0 var(--surface-page);
+  }
+  .lighttable {
+    gap: 12px;
+    padding: 16px 12px 24px;
+  }
+  .runb {
+    min-width: 100%;
+    padding: 12px;
+  }
+  .trow {
+    gap: 12px 10px;
+  }
+
+  .gal {
+    display: block;
+  }
+  .rail {
+    display: none;
+  }
+  .gmain {
+    padding: 20px 16px 32px;
+  }
+  .gbar {
+    flex-wrap: wrap;
+    gap: 10px 8px;
+  }
+  .gbar h1 {
+    flex: 1;
+    order: -2;
+  }
+  .gbar .conly {
+    order: -1;
+  }
+  .gbar .pick {
+    display: flex;
+    width: 100%;
+  }
+  .gbar .spacer {
+    display: none;
+  }
+  .gbar .ssel {
+    width: 100%;
+  }
+  .gbar .tsel,
+  .gbar .wsel {
+    flex: 1;
+  }
+  .sheet {
+    --H: 104px;
+  }
+
+  .strip {
+    padding: 10px 12px 12px;
+  }
+  .more {
+    width: 100%;
+  }
+
+  .vbar {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 10px 16px 12px;
+  }
+  .app .vbar h1 {
+    width: 100%;
+    font-size: 24px;
+  }
+  .vbar .spacer {
+    display: none;
+  }
+  .vact {
+    width: 100%;
+    margin-top: 6px;
+  }
+  .vact > * {
+    flex: 1;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+  .vact > [aria-label='Delete'] {
+    flex: none;
+  }
+  .vtools {
+    gap: 10px;
+    padding: 12px 16px 0;
+  }
+  .vvars {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .vhist {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cmp {
+    display: grid;
+    width: 100%;
+  }
+  .cmpw {
+    display: none;
+  }
+  .panes,
+  .panes[data-mode='pair'] {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 16px 0;
+  }
+  .panes[data-mode='pair'] .pane[data-k='prev'] {
+    display: none;
+  }
+  .panes[data-mode='pair'] .ph {
+    display: none;
+  }
+  .lone {
+    padding: 16px;
+  }
+
+  .queue {
+    padding: 20px 16px 32px;
+  }
+  .queue h2 {
+    padding: 24px 0 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .qhead {
+    display: none;
+  }
+  .qrow {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: 'tag who at' 'tgt tgt tgt' 'ticks ticks took' 'act act act';
+    gap: 6px 12px;
+    padding: 14px 0;
+  }
+  .qrow .stag {
+    grid-area: tag;
+  }
+  .qt {
+    grid-area: tgt;
+  }
+  .ticks {
+    grid-area: ticks;
+    align-self: center;
+  }
+  .who {
+    grid-area: who;
+  }
+  .at {
+    grid-area: at;
+  }
+  .took {
+    grid-area: took;
+    justify-self: end;
+  }
+  .act {
+    grid-area: act;
+    justify-self: stretch;
+  }
+  .act:empty {
+    display: none;
+  }
+  .act > * {
+    width: 100%;
+    height: 40px;
+    margin-top: 4px;
+  }
+  .account {
+    padding: 20px 16px 40px;
+  }
+
+  .sets {
+    padding: 20px 16px 32px;
+  }
+  .sets section {
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .shead {
+    display: none;
+  }
+  .srow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'name pages' 'var var' 'last act';
+    gap: 8px 12px;
+    padding: 14px 0;
+  }
+  .sname {
+    grid-area: name;
+  }
+  .spages {
+    grid-area: pages;
+  }
+  .svar {
+    grid-area: var;
+  }
+  .slast {
+    grid-area: last;
+  }
+  .srow .act {
+    grid-area: act;
+    justify-self: end;
+  }
+  .srow .act:empty {
+    display: none;
+  }
+  .srow .act > * {
+    width: auto;
+    height: 2rem;
+    margin-top: 0;
+  }
+  .setsheet {
+    padding: 4px 16px 32px;
+  }
+}

@@ -1,0 +1,227 @@
+/* ── header and navigation ── */
+.hd {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 24px;
+  font-size: 20px;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+}
+.mark svg {
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.nav {
+  display: flex;
+  align-self: stretch;
+  gap: 2px;
+}
+.nl {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition:
+    color var(--motion-hover) var(--motion-ease-out),
+    scale var(--motion-press) var(--motion-ease-out);
+}
+.nl:hover {
+  color: var(--text-primary);
+}
+.nl:active {
+  scale: 0.97;
+}
+.nav .nl svg {
+  display: none;
+}
+.nav .nl::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  bottom: -1px;
+  left: 12px;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform var(--motion-panel) var(--motion-ease-out);
+}
+.nl[aria-current] {
+  color: var(--text-primary);
+}
+.nav .nl[aria-current]::after {
+  transform: none;
+}
+.cnt {
+  display: grid;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.me {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-chip);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition:
+    background-color var(--motion-hover) var(--motion-ease-out),
+    scale var(--motion-press) var(--motion-ease-out);
+}
+.me:hover,
+.me[aria-current] {
+  background: var(--line-strong);
+}
+.me:active {
+  scale: 0.94;
+}
+/* A switch that waits longer than ~150 ms shows this line; a fast one never does. */
+.wait {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  animation: wait 2s var(--motion-ease-out) forwards;
+}
+.main {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+.tabbar {
+  display: none;
+}
+
+/* ── small controls of this product ── */
+.chip {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--motion-hover) var(--motion-ease-out),
+    border-color var(--motion-hover) var(--motion-ease-out),
+    color var(--motion-hover) var(--motion-ease-out),
+    scale var(--motion-press) var(--motion-ease-out);
+}
+.chip:not(:disabled):hover {
+  border-color: var(--text-tertiary);
+}
+.chip:not(:disabled):active {
+  scale: 0.97;
+}
+.chip:disabled {
+  opacity: 0.5;
+}
+.chip svg {
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity var(--motion-hover) var(--motion-ease-out),
+    scale var(--motion-enter) var(--motion-ease-out);
+}
+.chip[aria-pressed='false'] {
+  color: var(--text-secondary);
+}
+.chip[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.chip[aria-pressed='true']:hover {
+  border-color: transparent;
+  background: var(--accent-bright);
+}
+.chip[aria-pressed='true'] svg {
+  opacity: 1;
+  scale: 1;
+}
+.chip.w {
+  padding: 0 12px;
+}
+.chip i {
+  font-style: normal;
+  font-stretch: 84%;
+  font-weight: 500;
+  opacity: 0.72;
+}
+.stag {
+  display: inline-flex;
+  width: max-content;
+  height: 24px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 8px;
+  border-radius: 12px;
+  background: var(--surface-chip);
+  font-size: 12.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.stag i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.stag[data-s='queued'] {
+  color: var(--text-secondary);
+}
+.stag[data-s='queued'] i {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.stag[data-s='running'] {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--accent-ink);
+}
+.stag[data-s='running'] i {
+  animation: s-breathe 1.2s ease-in-out infinite;
+}
+.stag[data-s='done'] {
+  background: color-mix(in srgb, var(--ok) 11%, transparent);
+  color: var(--ok);
+}
+.stag[data-s='failed'] {
+  background: color-mix(in srgb, var(--critical) 10%, transparent);
+  color: var(--critical);
+}

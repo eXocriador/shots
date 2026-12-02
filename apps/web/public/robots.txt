@@ -1,0 +1,3 @@
+# A closed product: nothing here is for search engines. A public one replaces this with Allow: / and a Sitemap line.
+User-agent: *
+Disallow: /

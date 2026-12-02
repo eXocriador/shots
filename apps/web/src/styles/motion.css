@@ -1,0 +1,46 @@
+@keyframes s-rise {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+@keyframes s-screen {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes s-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes sweep {
+  to {
+    transform: none;
+  }
+}
+@keyframes flash {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--flash);
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes wait {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
