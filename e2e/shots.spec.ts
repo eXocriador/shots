@@ -66,6 +66,25 @@ test('shoot: the signed role is unavailable until the robot has a state for the 
   await expect(page.getByRole('radio', { name: 'Signed in' })).toBeEnabled();
 });
 
+test('shoot: the product list survives a scroll event that did not move it, and closes when the page moves', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 400 });
+  await mockApi(page);
+  await page.goto('/');
+  const product = page.getByRole('combobox', { name: 'Product' });
+  await expect(page.getByText('The robot account is not set up for shop yet.')).toBeVisible();
+
+  await product.click();
+  await expect(page.getByRole('option', { name: 'status' })).toBeVisible();
+  // A scroll event queued before the list opened arrives after it: nothing moved, the list stays.
+  await page.evaluate(() => window.dispatchEvent(new Event('scroll')));
+  await expect(page.getByRole('option', { name: 'status' })).toBeVisible();
+  await expect(product).toHaveAttribute('aria-expanded', 'true');
+
+  await page.evaluate(() => window.scrollBy(0, 120));
+  await expect(page.getByRole('option', { name: 'status' })).toHaveCount(0);
+  await expect(product).toHaveAttribute('aria-expanded', 'false');
+});
+
 test('gallery: one strip per page with its newest shots, a product from the rail, earlier shots on demand', async ({ page }) => {
   await mockApi(page);
   await page.goto('/gallery');

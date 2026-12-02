@@ -37,6 +37,8 @@ export function Listbox({ label, value, options, onChange, size, disabled, filte
   const button = useRef<HTMLButtonElement>(null);
   const pop = useRef<HTMLDivElement>(null);
   const typed = useRef({ text: '', at: 0 });
+  // Where the button was when the list was placed: the list follows it, so only a move of the button closes it.
+  const anchor = useRef({ top: 0, left: 0 });
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [at, setAt] = useState(0);
@@ -51,6 +53,7 @@ export function Listbox({ label, value, options, onChange, size, disabled, filte
     const el = pop.current;
     const rect = button.current?.getBoundingClientRect();
     if (!el || !rect) return;
+    anchor.current = { top: rect.top, left: rect.left };
     const below = innerHeight - rect.bottom - 12;
     const up = below < 200 && rect.top > below;
     Object.assign(el.style, {
@@ -65,7 +68,13 @@ export function Listbox({ label, value, options, onChange, size, disabled, filte
   useEffect(() => {
     const el = pop.current;
     if (!open || !el) return;
-    const shut = () => el.hidePopover();
+    // A scroll or resize that moved the button leaves the list behind: close it. One that did not (a scroll event
+    // queued just before the list opened, a resize that kept the layout) leaves it open.
+    const shut = () => {
+      const rect = button.current?.getBoundingClientRect();
+      if (rect && Math.abs(rect.top - anchor.current.top) < 1 && Math.abs(rect.left - anchor.current.left) < 1) return;
+      el.hidePopover();
+    };
     addEventListener('resize', shut);
     addEventListener('scroll', shut);
     return () => {
