@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@fastify/static": "^10.1.6",
-    "@sentry/node": "10.75.3",
+    "@sentry/node": "11.18.0",
     "@shots/contract": "workspace:*",
     "axe-core": "4.14.1",
     "fastify": "^5.12.5",
