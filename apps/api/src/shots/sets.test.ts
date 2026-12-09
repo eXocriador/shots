@@ -175,7 +175,7 @@ describe('/api/sets', () => {
     ['a page path without a slash', { pages: [{ product: 'shop', path: '/' }, { product: 'atlas', path: 'x' }] }, 'BAD_REQUEST'],
     ['a page with a url', { pages: [{ product: 'shop', path: '/', url: 'https://evil.test/' }] }, 'BAD_REQUEST'],
     ['no pages', { pages: [] }, 'BAD_REQUEST'],
-    ['41 pages', { pages: Array.from({ length: LIMITS.setPages + 1 }, () => ({ product: 'shop', path: '/' })) }, 'BAD_REQUEST'],
+    ['61 pages', { pages: Array.from({ length: LIMITS.setPages + 1 }, () => ({ product: 'shop', path: '/' })) }, 'BAD_REQUEST'],
     ['a bad name', { name: 'Bad_Name' }, 'BAD_REQUEST'],
     ['a narrow width', { widths: [100] }, 'BAD_REQUEST'],
     ['no role', { role: undefined }, 'BAD_REQUEST'],

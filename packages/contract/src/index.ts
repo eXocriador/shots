@@ -143,7 +143,7 @@ export const LIMITS = {
   shotsMax: 60,
   importBytes: 8 * 1024 * 1024,
   queuedMax: 200,
-  setPages: 40,
+  setPages: 60,
   changedMin: 0.001,
   /** Shared by every attempt of a run. */
   attempts: 2,
