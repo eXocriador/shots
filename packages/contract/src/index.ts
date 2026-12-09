@@ -74,6 +74,8 @@ export type Impact = 'critical' | 'serious' | 'moderate' | 'minor';
 export type ShotAudit = {
   /** CPU slowdown and added request latency the page ran under: 4× and 120 ms below 600 px, none above. */
   profile: { cpu: number; latencyMs: number };
+  /** How far the page scrolls past one screen at the shot's viewport (the document, or the app's own `main` when that is the scroller); 0 fits, null: not measured, absent on older runs. */
+  pageOverflowPx?: number | null;
   /** axe-core; pass = no serious or critical violation. null: axe could not run (see errors). */
   a11y: {
     pass: boolean;

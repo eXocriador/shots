@@ -68,6 +68,13 @@ describe.skipIf(!chromiumPath)('audit on a local Chromium', () => {
       // html() has no lang and no title, both serious for axe: a clean page is written out.
       '/clean': (_req, res) =>
         res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end('<!doctype html><html lang="en"><head><title>fine</title></head><body><main><h1>fine</h1><p>text</p></main></body></html>'),
+      // pageOverflowPx: a document taller than the window, a pinned frame whose `main` scrolls, and a page that fits.
+      '/tall': (_req, res) =>
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end('<!doctype html><html lang="en"><head><title>t</title></head><body><main><h1>tall</h1><div style="height:3000px">x</div></main></body></html>'),
+      '/pinned': (_req, res) =>
+        res
+          .writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
+          .end('<!doctype html><html lang="en"><head><title>p</title><style>html,body{height:100%;margin:0}main{height:100%;overflow-y:auto}</style></head><body><main><h1>p</h1><div style="height:3000px">x</div></main></body></html>'),
       '/pic.png': (_req, res) => res.writeHead(404).end(),
       '/shift': html(
         '<main><h1>title</h1><p id="p" style="font-size:40px">The largest text block on this page.</p></main>',
@@ -152,6 +159,15 @@ describe.skipIf(!chromiumPath)('audit on a local Chromium', () => {
     expect(phone.vitals!.ttfbMs).toBeGreaterThanOrEqual(115);
     const desk = (await capture()(job('/clean'))).audit!;
     expect(desk.profile).toEqual({ cpu: 1, latencyMs: 0 });
+  }, 60_000);
+
+  it('pageOverflowPx: the document or the pinned main past one screen; 0 when it fits', async () => {
+    const tall = (await capture()(job('/tall'))).audit!;
+    expect(tall.pageOverflowPx).toBeGreaterThan(2000);
+    const pinned = (await capture()(job('/pinned'))).audit!;
+    expect(pinned.pageOverflowPx).toBeGreaterThan(2000);
+    const fit = (await capture()(job('/clean'))).audit!;
+    expect(fit.pageOverflowPx).toBe(0);
   }, 60_000);
 
   it('a capture without audit carries none', async () => {

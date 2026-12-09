@@ -55,6 +55,17 @@ const READ_VITALS = `new Promise((done) => setTimeout(() => {
   done(s ? { lcp: s.lcp, cls: s.cls, lt: s.lt, ltMs: s.ltMs, ttfb: n ? n.responseStart : null } : null);
 }, 50))`;
 
+// How far the page scrolls past one screen, in CSS px at the shot's viewport: the document, or the app's own `main` when it is the
+// scroller (a console that pins its frame scrolls there, not on the document). The larger of the two; 0 is a page that fits.
+const READ_OVERFLOW = `(() => {
+  const d = document.documentElement;
+  const doc = d.scrollHeight - innerHeight;
+  const m = document.querySelector('main');
+  const y = m ? getComputedStyle(m).overflowY : '';
+  const inner = m && (y === 'auto' || y === 'scroll') ? m.scrollHeight - m.clientHeight : 0;
+  return Math.max(0, Math.round(Math.max(doc, inner)));
+})()`;
+
 const ENTRY = `(() => { const s = document.querySelector('script[type=module][src]') || document.querySelector('script[src]'); return s ? s.src : null; })()`;
 
 const RUN_AXE = `axe.run(document, { runOnly: { type: 'tag', values: ${JSON.stringify(AXE_TAGS)} }, resultTypes: ['violations'], iframes: false })
@@ -228,9 +239,11 @@ export async function startAudit(context: BrowserContext, page: Page, o: { width
       const hit = entry ? scripts.get(entry.split('#')[0]!) : undefined;
       let totalBytes = 0;
       for (const s of scripts.values()) totalBytes += s.bytes;
+      const pageOverflowPx = (await within(page.evaluate(READ_OVERFLOW) as Promise<number>, 5_000, 'overflow').catch((error: unknown) => (errors.push(`overflow: ${message(error)}`), null))) as number | null;
       await cdp?.detach().catch(() => undefined);
       return {
         profile,
+        pageOverflowPx,
         a11y,
         vitals,
         console: { errors: consoleErrors, first: consoleFirst },
