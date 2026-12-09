@@ -20,7 +20,7 @@
     "pino": "^10.4.0",
     "pixelmatch": "^8.0.0",
     "playwright-core": "1.64.0",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "zod": "^4.6.5"
   },
   "devDependencies": {
