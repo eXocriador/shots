@@ -75,6 +75,21 @@ describe.skipIf(!chromiumPath)('audit on a local Chromium', () => {
         res
           .writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
           .end('<!doctype html><html lang="en"><head><title>p</title><style>html,body{height:100%;margin:0}main{height:100%;overflow-y:auto}</style></head><body><main><h1>p</h1><div style="height:3000px">x</div></main></body></html>'),
+      // F2: a `main` that is overflow:hidden clips the rest — nothing scrolls, so only the content height tells.
+      '/clipped': (_req, res) =>
+        res
+          .writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
+          .end('<!doctype html><html lang="en"><head><title>c</title><style>html,body{height:100%;margin:0}main{height:100%;overflow:hidden}</style></head><body><main><h1>c</h1><div style="height:3000px">x</div></main></body></html>'),
+      // ...and so does a bounded block inside a `main` that itself fits.
+      '/clipped-block': (_req, res) =>
+        res
+          .writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
+          .end('<!doctype html><html lang="en"><head><title>b</title><style>html,body{height:100%;margin:0}main{height:100%;overflow:hidden;display:flex;flex-direction:column}section{flex:1;min-height:0;overflow:hidden}</style></head><body><main><section><div style="height:3000px">x</div></section></main></body></html>'),
+      // a block that scrolls inside is a fit
+      '/inner': (_req, res) =>
+        res
+          .writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
+          .end('<!doctype html><html lang="en"><head><title>i</title><style>html,body{height:100%;margin:0}main{height:100%;overflow:hidden;display:flex;flex-direction:column}section{flex:1;min-height:0;overflow:auto}</style></head><body><main><section><div style="height:3000px">x</div></section></main></body></html>'),
       '/pic.png': (_req, res) => res.writeHead(404).end(),
       '/shift': html(
         '<main><h1>title</h1><p id="p" style="font-size:40px">The largest text block on this page.</p></main>',
@@ -168,6 +183,12 @@ describe.skipIf(!chromiumPath)('audit on a local Chromium', () => {
     expect(pinned.pageOverflowPx).toBeGreaterThan(2000);
     const fit = (await capture()(job('/clean'))).audit!;
     expect(fit.pageOverflowPx).toBe(0);
+  }, 60_000);
+
+  it('pageOverflowPx sees a clipped main and a clipped block, not a block that scrolls inside', async () => {
+    expect((await capture()(job('/clipped'))).audit!.pageOverflowPx).toBeGreaterThan(2000);
+    expect((await capture()(job('/clipped-block'))).audit!.pageOverflowPx).toBeGreaterThan(2000);
+    expect((await capture()(job('/inner'))).audit!.pageOverflowPx).toBe(0);
   }, 60_000);
 
   it('a capture without audit carries none', async () => {

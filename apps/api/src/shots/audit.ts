@@ -55,15 +55,24 @@ const READ_VITALS = `new Promise((done) => setTimeout(() => {
   done(s ? { lcp: s.lcp, cls: s.cls, lt: s.lt, ltMs: s.ltMs, ttfb: n ? n.responseStart : null } : null);
 }, 50))`;
 
-// How far the page scrolls past one screen, in CSS px at the shot's viewport: the document, or the app's own `main` when it is the
-// scroller (a console that pins its frame scrolls there, not on the document). The larger of the two; 0 is a page that fits.
+// How far the page scrolls or is cut past one screen, in CSS px at the shot's viewport; 0 is a page that fits. The largest of: the document;
+// the app's own `main` whatever its overflow (a pinned frame scrolls there, and a `main` that is `overflow: hidden` CLIPS what does not fit,
+// which `overflow-y: auto` alone would miss — desktop fit review F2); and any large box inside `main` that clips its content (overflow hidden
+// or clip, content taller than the box by more than a line: a bounded ancestor with nothing scrolling in it).
 const READ_OVERFLOW = `(() => {
   const d = document.documentElement;
   const doc = d.scrollHeight - innerHeight;
   const m = document.querySelector('main');
-  const y = m ? getComputedStyle(m).overflowY : '';
-  const inner = m && (y === 'auto' || y === 'scroll') ? m.scrollHeight - m.clientHeight : 0;
-  return Math.max(0, Math.round(Math.max(doc, inner)));
+  let worst = Math.max(0, doc);
+  if (m) {
+    worst = Math.max(worst, m.scrollHeight - m.clientHeight);
+    for (const el of m.querySelectorAll('*')) {
+      if (el.clientHeight < 200) continue;
+      const y = getComputedStyle(el).overflowY;
+      if ((y === 'hidden' || y === 'clip') && el.scrollHeight - el.clientHeight > 24) worst = Math.max(worst, el.scrollHeight - el.clientHeight);
+    }
+  }
+  return Math.max(0, Math.round(worst));
 })()`;
 
 const ENTRY = `(() => { const s = document.querySelector('script[type=module][src]') || document.querySelector('script[src]'); return s ? s.src : null; })()`;
