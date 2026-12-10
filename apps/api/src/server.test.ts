@@ -133,7 +133,7 @@ describe('sign-in routes without a session', () => {
   it('/api/account/me: user is null', async () => {
     const response = await server({}).inject({ method: 'GET', url: '/api/account/me' });
     expect(response.statusCode).toBe(200);
-    expect(response.json()).toEqual({ user: null, signIn: 'ok', auth: { mode: 'token' } });
+    expect(response.json()).toEqual({ user: null, signIn: 'ok', auth: { mode: 'token' }, account: null });
   });
 
   it('/api/admin/people: 401', async () => {

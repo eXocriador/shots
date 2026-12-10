@@ -146,7 +146,7 @@ export function Devices({ onSignOut, onSessionLost, basePath = '/api/account', l
               )}
             >
               <span className="flex min-w-0 items-center gap-2">
-                <span className="truncate" title={device.userAgent ?? undefined}>
+                <span className="truncate">
                   {deviceName(device.userAgent, s.unknown)}
                 </span>
                 {device.current && <Tag tone="accent">{s.thisDevice}</Tag>}

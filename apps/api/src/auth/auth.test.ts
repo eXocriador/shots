@@ -703,11 +703,12 @@ describe.skipIf(!testDatabaseUrl)('sign-in', () => {
     });
 
     it('/api/account/me without a cookie answers user null in oidc mode', async () => {
-      const { app } = await setup();
+      const { app, issuer } = await setup();
       const response = await get(app, '/me');
       expect(response.statusCode).toBe(200);
       expect(response.json().user).toBeNull();
       expect(response.json().signIn).toBe('ok');
+      expect(response.json().account).toBe(issuer.url);
     });
 
     it('an admin-only route without a cookie answers 401 in oidc mode', async () => {

@@ -95,3 +95,16 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Past the page's edge (overscroll, a short page) the page surface continues, never a stripe of another colour; a
+   desktop page never bounces or pulls to refresh, a phone keeps its native feel (owner, 2026-12-10). */
+@layer base {
+  html {
+    background-color: var(--surface-page);
+  }
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior-y: none;
+    }
+  }
+}

@@ -7,6 +7,7 @@ export interface ListboxOption {
   value: string;
   label: string;
   hint?: string | undefined;
+  disabled?: boolean | undefined;
 }
 
 export interface ListboxProps {
@@ -88,6 +89,7 @@ export function Listbox({ label, value, options, onChange, size, disabled, filte
     button.current?.focus();
   };
   const choose = (next: string) => {
+    if (options.find((option) => option.value === next)?.disabled) return;
     close();
     if (next !== value) onChange(next);
   };
@@ -202,9 +204,10 @@ export function Listbox({ label, value, options, onChange, size, disabled, filte
                 // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role
                 role="option"
                 aria-selected={option.value === value}
+                aria-disabled={option.disabled || undefined}
                 onPointerMove={() => index !== at && setAt(index)}
                 onClick={() => choose(option.value)}
-                className={cn('flex min-h-9 cursor-default items-center gap-3 rounded-control px-2.5 py-1.5 select-none', index === at && 'bg-accent/15')}
+                className={cn('flex min-h-9 cursor-default items-center gap-3 rounded-control px-2.5 py-1.5 select-none', index === at && !option.disabled && 'bg-accent/15', option.disabled && 'text-ink-tertiary')}
               >
                 <span className="grow">{option.label}</span>
                 {option.hint && <span className="text-ink-tertiary">{option.hint}</span>}

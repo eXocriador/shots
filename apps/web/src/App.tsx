@@ -27,6 +27,8 @@ export function App({ me: first, error }: { me: Me | null; error?: unknown }) {
 
   const signOut = () =>
     void account.signOut().then(() => {
+      // With a provider the sign-out lands on its own page, not on a page of this product.
+      if (me.account) return window.location.assign(me.account);
       drop('');
       window.history.replaceState(null, '', me.auth.mode === 'oidc' ? '/?reason=signed_out' : '/');
       return reload();

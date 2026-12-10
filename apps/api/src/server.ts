@@ -119,6 +119,7 @@ export function buildServer(options: BuildServerOptions): FastifyInstance {
         : null,
       signIn,
       auth: auth?.info ?? { mode: 'token' },
+      account: env.auth.mode === 'oidc' ? env.auth.issuer : null,
     };
   });
 

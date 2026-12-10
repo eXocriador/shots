@@ -323,7 +323,7 @@ export async function mockApi(page: Page, w: World = world()): Promise<World> {
     const path = url.pathname;
     w.calls.push(`${method} ${path}${url.search}`);
 
-    if (path === '/api/account/me') return json(route, { user: { ...OWNER, level: w.level }, signIn: 'ok', auth: { mode: 'token' } });
+    if (path === '/api/account/me') return json(route, { user: { ...OWNER, level: w.level }, signIn: 'ok', auth: { mode: 'token' }, account: null });
     if (path === '/api/products' && method === 'GET') return json(route, { products: w.products });
     // A member reads shots and nothing else.
     if (w.level === 'member' && (method !== 'GET' || !path.startsWith('/api/shots'))) {

@@ -169,6 +169,8 @@ export interface Me {
   user: { id: string; email: string; name: string | null; level: Level; sessionId: string } | null;
   signIn: 'ok' | 'unavailable';
   auth: SignInInfo;
+  /** oidc mode: the identity provider's own page (the exo account); a sign-out lands there. */
+  account: string | null;
 }
 
 /** A row of `GET /api/admin/people`: everyone who has signed in. */
