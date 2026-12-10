@@ -22,12 +22,7 @@
   flex-direction: column;
   gap: 6px;
   border-radius: 5px;
-  transition:
-    translate var(--motion-hover) var(--motion-ease-out),
-    scale var(--motion-press) var(--motion-ease-out);
-}
-a.fr:hover {
-  translate: 0 -2px;
+  transition: scale var(--motion-press) var(--motion-ease-out);
 }
 a.fr:active {
   scale: 0.985;
@@ -44,6 +39,7 @@ a.fr:active {
   transition: outline-color var(--motion-hover) var(--motion-ease-out);
 }
 a.fr:hover .pic,
+a.fr:focus-visible .pic,
 a.big:hover .pic {
   outline-color: var(--text-tertiary);
 }
