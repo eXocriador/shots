@@ -11,6 +11,7 @@ import { buttonClass, cn, Confirmer, ErrorBoundary, Problem, SignInForm, SkipLin
 const TITLE = 'shots';
 
 const REFUSALS: Record<string, string> = {
+  signed_out: 'You are signed out.',
   no_access: 'This account is not let in.',
   access_denied: 'This account is not let in.',
   unavailable: 'The sign-in service is not answering. Try again in a few minutes.',
@@ -27,7 +28,7 @@ export function App({ me: first, error }: { me: Me | null; error?: unknown }) {
   const signOut = () =>
     void account.signOut().then(() => {
       drop('');
-      window.history.replaceState(null, '', '/');
+      window.history.replaceState(null, '', me.auth.mode === 'oidc' ? '/?reason=signed_out' : '/');
       return reload();
     }, setProblem);
 
@@ -143,21 +144,32 @@ function Silent({ problem }: { problem: unknown }) {
   );
 }
 
+// With a provider and nothing to explain: straight to its sign-in page, nothing drawn on the way. A refusal or a
+// sign-out stays here and waits for a click, so it never loops. Token mode has its form.
 function SignIn({ me, onSignedIn }: { me: Me; onSignedIn: () => void }) {
-  useScreen('Sign in');
   const reason = new URLSearchParams(window.location.search).get('reason');
   const refusal = me.signIn === 'unavailable' ? REFUSALS.unavailable : reason ? (REFUSALS[reason] ?? 'Sign-in did not finish. Try again.') : null;
+  const here = new URL(window.location.href);
+  here.searchParams.delete('reason');
+  here.searchParams.delete('login');
+  const returnTo = here.pathname + here.search;
+  const handOver = me.auth.mode === 'oidc' && !refusal ? `${me.auth.start}?rd=${encodeURIComponent(returnTo)}` : null;
+  useEffect(() => {
+    if (handOver) window.location.replace(handOver);
+  }, [handOver]);
+  useScreen(handOver ? '' : 'Sign in');
+  if (handOver) return null;
   return (
     <Page title={TITLE}>
       <p className="text-pretty text-ink-secondary">
         {me.auth.mode === 'token' ? 'Sign in with the admin token of this server.' : 'Sign in with your account; the administrator lets people in.'}
       </p>
       {refusal && (
-        <p role="alert" className="text-sm text-critical">
+        <p role={reason === 'signed_out' ? undefined : 'alert'} className={cn('text-sm', reason === 'signed_out' ? 'text-ink-secondary' : 'text-critical')}>
           {refusal}
         </p>
       )}
-      <SignInForm info={me.auth} signIn={account.signIn} onSignedIn={onSignedIn} returnTo={window.location.pathname} />
+      <SignInForm info={me.auth} signIn={account.signIn} onSignedIn={onSignedIn} returnTo={returnTo} />
       <a href="/third-party-licenses.txt" className="justify-self-start text-sm text-ink-tertiary underline-offset-4 transition-colors hover:text-ink hover:underline">
         Licences
       </a>
