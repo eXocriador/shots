@@ -62,7 +62,8 @@ describe.skipIf(!testDatabaseUrl)('sign-in', () => {
       now: () => Date.now() + clock.offset,
       log: (event, fields) => void logs.push({ event, fields }),
     });
-    const app = buildServer({ env, checks: {}, auth, logger: false });
+    // The server reads the sign-in mode from env as production does, so env carries the same config as the auth.
+    const app = buildServer({ env: { ...env, auth: config }, checks: {}, auth, logger: false });
     await app.ready();
     closers.push(() => app.close());
     return { app, clock, logs };
@@ -222,7 +223,7 @@ describe.skipIf(!testDatabaseUrl)('sign-in', () => {
       const { app } = await rig({ mode: 'token', token: TOKEN, email: 'admin@example.com' });
       const response = await get(app, '/me');
       expect(response.statusCode).toBe(200);
-      expect(response.json()).toEqual({ user: null, signIn: 'ok', auth: { mode: 'token' } });
+      expect(response.json()).toEqual({ user: null, signIn: 'ok', auth: { mode: 'token' }, account: null });
     });
 
     it('a forged or garbage cookie is signed out, not an error', async () => {
