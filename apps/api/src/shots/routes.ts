@@ -38,6 +38,9 @@ const levelOf = (level: unknown): Level => (level === 'owner' || level === 'admi
 
 const problem = (reply: FastifyReply, status: number, code: string) => reply.code(status).send({ code });
 
+/** The path a hook judges: the matched route, since the router decodes `/%61pi/` while `request.url` stays raw. */
+export const routedPath = (request: FastifyRequest): string => request.routeOptions.url ?? request.url.split('?')[0]!;
+
 const productsBody = z.strictObject({
   products: z
     .array(
@@ -73,7 +76,7 @@ export function registerShotRoutes(app: FastifyInstance, deps: RouteDeps): void 
   }
 
   app.addHook('onRequest', async (request, reply) => {
-    const path = request.url.split('?')[0]!;
+    const path = routedPath(request);
     if (!path.startsWith('/api/') || path.startsWith('/api/account/') || path.startsWith('/api/admin/')) return;
     const found = await who(request);
     if (!found) return problem(reply, 401, 'signed-out');
