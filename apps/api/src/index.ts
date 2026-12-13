@@ -6,7 +6,7 @@ import { createAccountData } from './account-data.js';
 import { createAuth } from './auth/index.js';
 import { readEnv, type Env } from './env.js';
 import { createLogger } from './lib/log.js';
-import { scrubEvent } from './lib/sentry.js';
+import { DATA_COLLECTION, scrubEvent } from './lib/sentry.js';
 import { createRobot, loginStepOf } from './robot/session.js';
 import { buildServer, type Check, type Person } from './server.js';
 import { createBrowserPool } from './shots/browser.js';
@@ -34,7 +34,15 @@ if (!env.webDist) env.webDist = resolve(dirname(fileURLToPath(import.meta.url)),
 
 const { logger, logInfo, logWarn, logError } = createLogger({ service: 'shots', level: env.logLevel });
 if (env.sentryDsn) {
-  Sentry.init({ dsn: env.sentryDsn, release: env.version, environment: env.production ? 'production' : 'development', sendDefaultPii: false, beforeSend: scrubEvent });
+  Sentry.init({
+    dsn: env.sentryDsn,
+    release: env.version,
+    environment: env.production ? 'production' : 'development',
+    dataCollection: DATA_COLLECTION,
+    // Errors only: no `sentry-trace`/`baggage` headers on the robot's and the OIDC calls.
+    tracePropagationTargets: [],
+    beforeSend: scrubEvent,
+  });
 }
 
 if (!env.databaseUrl) fail('DATABASE_URL is not set: shots keeps runs, shots and sessions in Postgres.');
