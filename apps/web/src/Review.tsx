@@ -371,9 +371,11 @@ export default function Review() {
       <Part name="Tokens" parts={['tokens']}>
         <Row>
           {SURFACES.map((surface) => (
-            <span key={surface} title={surface} className={`grid h-12 w-20 place-items-end rounded-control border border-line p-1 text-[0.625rem] text-ink-secondary ${surface}`}>
-              <span className="rounded-sm bg-raised px-1">{surface.slice(3)}</span>
-            </span>
+            <Tooltip key={surface} text={surface}>
+              <span className={`grid h-12 w-20 place-items-end rounded-control border border-line p-1 text-[0.625rem] text-ink-secondary ${surface}`}>
+                <span className="rounded-sm bg-raised px-1">{surface.slice(3)}</span>
+              </span>
+            </Tooltip>
           ))}
         </Row>
         <Row>
