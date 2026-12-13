@@ -12,6 +12,9 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- The boot mark: shown only when the start takes over 800 ms, gone with the first frame (ui/parts.css). Outside
+         #root, so the first frame is still empty → screen. #root stays without whitespace: `:empty` hides the mark. -->
+    <img data-boot src="/icon.svg" alt="" width="40" height="40" />
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

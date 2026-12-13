@@ -73,7 +73,8 @@
   --surface-film: #09090a;
 
   --line: light-dark(rgb(20 22 28 / 0.12), rgb(255 255 255 / 0.1));
-  --line-strong: light-dark(rgb(20 22 28 / 0.26), rgb(255 255 255 / 0.2));
+  /* The edge of a field or control: 3:1 against page, raised and lift (WCAG 1.4.11, tokens.test.ts). */
+  --line-strong: light-dark(rgb(20 22 28 / 0.5), rgb(255 255 255 / 0.37));
 
   --text-primary: light-dark(#121316, #eeeef0);
   --text-secondary: light-dark(#474c55, #abafb6);

@@ -98,7 +98,16 @@ function EditorForm({ original }: { original: ShotSet | null }) {
   const canAdd = Boolean(product) && path.startsWith('/') && !full && !form.pages.some((p) => p.product === product && p.path === path);
   // A path typed in place: it starts with a slash and no other row has it.
   const badRow = (row: Row) => !row.path.startsWith('/') || form.pages.some((p) => p !== row && p.product === row.product && p.path === row.path);
-  const ready = NAME.test(form.name) && form.pages.length > 0 && !form.pages.some(badRow) && variants.length > 0 && !saving;
+  const why = !NAME.test(form.name)
+    ? 'Name the set first'
+    : form.pages.length === 0
+      ? 'Add a page first'
+      : form.pages.some(badRow)
+        ? 'Fix the marked paths first'
+        : variants.length === 0
+          ? 'Pick a theme and a width first'
+          : null;
+  const ready = !why && !saving;
   const home = original ? `/sets/${original.id}` : '/sets';
 
   const add = () => {
@@ -253,7 +262,7 @@ function EditorForm({ original }: { original: ShotSet | null }) {
         </Switch>
 
         <div className="savebar">
-          <Button type="submit" variant="primary" size="lg" className="go" disabled={!ready}>
+          <Button type="submit" variant="primary" size="lg" className="go" reason={why} disabled={saving}>
             {saving ? 'Saving' : 'Save set'}
           </Button>
           <Link className={cn(buttonClass({ variant: 'ghost', size: 'lg' }), 'h-[54px]')} href={home}>

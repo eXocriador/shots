@@ -9,11 +9,14 @@ import { Button, buttonClass, Empty, Problem, Skeleton, toast, useScreen } from 
 // Queue: what waits and runs now, then what finished, with the reason of a failure in one plain line.
 
 const isActive = (run: Run) => run.state === 'queued' || run.state === 'running';
+// Finished runs on the screen at once; the rest come a page at a time.
+const PAGE = 50;
 
 const askedBy = (askedBy: string, me: string): string =>
   askedBy === `owner:${me}` ? 'you' : askedBy === 'key:cli' ? 'API key' : askedBy === 'key:mcp' ? 'MCP' : askedBy.startsWith('owner:') ? 'owner' : askedBy;
 
 export function Queue({ me }: { me: string }) {
+  const [shown, setShown] = useState(PAGE);
   useScreen('Queue');
   const busy = (peek<Run[]>(RUNS) ?? []).some(isActive);
   const { data, error, reload } = useData<Run[]>(RUNS, runsFetch, busy ? 2000 : 8000);
@@ -70,13 +73,18 @@ export function Queue({ me }: { me: string }) {
           {now.map((run) => (
             <Row key={run.id} run={run} me={me} />
           ))}
+          {finished.length > shown && (
+            <Button className="more" onClick={() => setShown(shown + PAGE)}>
+              Show more
+            </Button>
+          )}
         </section>
       )}
       {finished.length > 0 && (
         <section>
           <h2>Finished</h2>
           {now.length === 0 && head}
-          {finished.map((run) => (
+          {finished.slice(0, shown).map((run) => (
             <Row key={run.id} run={run} me={me} />
           ))}
         </section>

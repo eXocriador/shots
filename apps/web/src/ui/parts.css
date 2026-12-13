@@ -108,3 +108,30 @@
     }
   }
 }
+
+/* A control that can act now: not `disabled` and not `aria-disabled` (a Button with a `reason`). Hover and press go
+   through it, so a control that says why it is off does not answer as if it worked. */
+@custom-variant usable (&:not(:disabled, [aria-disabled='true']));
+
+/* The boot mark: index.html's <img data-boot> beside #root. Nothing for 800 ms, so a fast start never shows it; then the
+   product's mark fades in on the page background, and the first frame (anything in #root) takes it away (ui-craft §4,
+   owner 2026-12-13). This sheet is render-blocking, so the mark is styled before it could ever paint. */
+@keyframes boot-in {
+  from {
+    opacity: 0;
+  }
+}
+@layer base {
+  [data-boot] {
+    position: fixed;
+    inset: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: auto;
+    pointer-events: none;
+    animation: boot-in var(--motion-panel) var(--motion-ease-out) 800ms backwards;
+  }
+  #root:not(:empty) ~ [data-boot] {
+    display: none;
+  }
+}

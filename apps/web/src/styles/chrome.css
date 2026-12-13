@@ -162,14 +162,15 @@
 .chip[aria-pressed='false'] {
   color: var(--text-secondary);
 }
+/* Chosen, not the primary action: an amber wash in an amber edge. Solid amber is Shoot's alone. */
 .chip[aria-pressed='true'] {
-  border-color: transparent;
-  background: var(--accent);
-  color: var(--on-accent);
+  border-color: var(--accent-ink);
+  background: color-mix(in oklab, var(--accent) 18%, var(--surface-raised));
+  color: var(--text-primary);
 }
 .chip[aria-pressed='true']:hover {
-  border-color: transparent;
-  background: var(--accent-bright);
+  border-color: var(--accent-ink);
+  background: color-mix(in oklab, var(--accent) 28%, var(--surface-raised));
 }
 .chip[aria-pressed='true'] svg {
   opacity: 1;

@@ -122,7 +122,7 @@ const SURFACES = ['--surface-page', '--surface-sunken', '--surface-raised', '--s
 const TONES = ['--accent-ink', '--ok', '--caution', '--critical'];
 
 /** `tint`: the text sits on `tintOf` (default: the text's own colour) at this alpha over `on`. */
-type Pair = { text: string; on: string; floor: number; tint?: number; tintOf?: string; only?: Theme };
+type Pair = { text: string; on: string; floor: number; tint?: number; tintOf?: string; only?: Theme; edge?: boolean };
 
 const pairs: Pair[] = [
   ...[...SURFACES, '--surface-chip'].map((on) => ({ text: '--text-primary', on, floor: 7 })),
@@ -141,6 +141,8 @@ const pairs: Pair[] = [
   { text: '--accent', on: '--surface-film', floor: 4.5, only: 'dark' },
   { text: '--text-secondary', on: '--surface-film', floor: 4.5, only: 'dark' },
   { text: '--text-tertiary', on: '--surface-film', floor: 4.5, only: 'dark' },
+  // A field's edge where a field sits (docs/plans/2026-12-13-template-ux-parts.md AC1): WCAG 1.4.11, 3:1.
+  ...['--surface-page', '--surface-raised', '--surface-lift'].map((on) => ({ text: '--line-strong', on, floor: 3, edge: true })),
 ];
 
 describe('tokens.css contrast', () => {
@@ -157,8 +159,10 @@ describe('tokens.css contrast', () => {
       if (only && only !== theme) continue;
       const label = tint ? `${text} on ${tintOf ?? 'its'} ${tint * 100} % tint over ${on}` : `${text} on ${on}`;
       it(`${theme}: ${label} ≥ ${floor}:1`, () => {
-        const fg = color(text, theme);
+        const own = color(text, theme);
         const surface = color(on, theme);
+        // A line may be translucent: what the eye sees is the line over the surface it is drawn on.
+        const fg = own.a < 1 ? over(own, surface) : own;
         const bg = tint ? over({ ...color(tintOf ?? text, theme), a: tint }, surface) : surface;
         const ratio = contrast(fg, bg);
         expect(ratio, `${theme}: ${label} is ${ratio.toFixed(2)}:1, floor ${floor}:1`).toBeGreaterThanOrEqual(floor);

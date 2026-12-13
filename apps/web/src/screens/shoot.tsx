@@ -204,7 +204,14 @@ export function Shoot() {
           Full page
         </Switch>
 
-        <Button type="submit" variant="primary" size="lg" className="go" disabled={!target || count === 0 || sending}>
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          className="go"
+          reason={!target ? (form.mode === 'page' ? 'Choose a product and a path first' : 'Enter an https:// address first') : count === 0 ? 'Pick a theme and a width first' : null}
+          disabled={sending}
+        >
           {sending ? 'Shooting' : count > 0 ? `Shoot ${frames(count)}` : 'Shoot'}
         </Button>
         {refusal !== null && <Problem error={refusal} texts={REFUSED} text={REFUSED[errorCode(refusal)]} />}
