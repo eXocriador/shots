@@ -6,7 +6,7 @@ import { Link, RouterProvider, useRouter } from './router';
 import { readOnly, screenOf } from './routes';
 import { Account, Gallery, preloadSections, Queue, ready, SetEditor, Sets, SetView, Shoot, Viewer } from './screens';
 import { LevelContext } from './session';
-import { buttonClass, cn, Confirmer, ErrorBoundary, Problem, SignInForm, SkipLink, ThemeToggle, Toaster, useScreen } from './ui';
+import { buttonClass, cn, Confirmer, ErrorBoundary, Problem, SignInForm, SkipLink, ThemeToggle, Toaster, Tooltip, useScreen } from './ui';
 
 const TITLE = 'shots';
 
@@ -93,9 +93,11 @@ function Shell({ user, onSignOut, onSessionLost }: { user: NonNullable<Me['user'
           </nav>
           <span className="spacer" />
           <ThemeToggle />
-          <Link className="me" href="/account" aria-label="Account" title={user.email} aria-current={current === 'account' ? 'page' : undefined}>
-            {user.email.slice(0, 1)}
-          </Link>
+          <Tooltip text={user.email}>
+            <Link className="me" href="/account" aria-label="Account" aria-current={current === 'account' ? 'page' : undefined}>
+              {user.email.slice(0, 1)}
+            </Link>
+          </Tooltip>
           {slow && <i className="wait" />}
         </header>
         {/* Inside the viewer a switch of shot replays the picture alone. */}
