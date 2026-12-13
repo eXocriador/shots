@@ -7,6 +7,7 @@ import pg from 'pg';
 // has none, so they skip there with a line saying why. Each file gets a fresh database with every migration applied.
 
 export const testDatabaseUrl = process.env.TEST_DATABASE_URL ?? null;
+if (!testDatabaseUrl && process.env.CI) throw new Error('TEST_DATABASE_URL is unset under CI: the gate must run the Postgres tests');
 if (!testDatabaseUrl) process.stdout.write('Postgres tests skipped: TEST_DATABASE_URL is not set\n');
 
 const migrations = join(import.meta.dirname, '../../db/migrations');
