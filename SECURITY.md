@@ -53,11 +53,15 @@ every request it makes passes the guard below.
 - **The first redirect hop.** Playwright does not route redirect hops, so a registered page that redirects to a
   private URL sends that one request before the guard sees it: a blind GET (the run is marked and never stored, and
   its response is not shown). That is enough to reach, for example, a cloud metadata endpoint.
-- **Advice that closes both:** give the browser container an egress firewall that drops private ranges
+- **What the bundled compose does about both:** the browser's way out, `egress`, is its own bridge that only web
+  and browser join. Docker drops traffic between bridges, so a page cannot open containers on your other Docker
+  networks, whatever a redirect or a rebound name points at. It does not filter anything else: the Docker host
+  itself (its bridge gateway addresses and whatever listens there), your LAN and a cloud metadata endpoint stay
+  reachable. No egress firewall ships with shots.
+- **Advice that closes the rest:** add a host firewall rule for the browser's network that drops private ranges
   (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `127.0.0.0/8`, `169.254.0.0/16`, `100.64.0.0/10`,
   `fc00::/7`, `fe80::/10`) and the metadata address `169.254.169.254`, so the browser can reach the public internet
-  only. The compose file in this repository puts the browser on its own network, but Docker alone does not filter
-  its egress.
+  only. If it reaches your own sites through a reverse proxy on the same host, allow that one address and port.
 - **Chromium runs without its own sandbox** (Playwright's default in containers). The container (non-root, no
   capabilities, no secrets, no volumes) is the wall. Do not run the browser image with more privileges.
 - **`/mcp` is meant for a private network.** It is protected by `MCP_KEY` only, with no rate limit; keep it off the
