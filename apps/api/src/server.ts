@@ -7,7 +7,7 @@ import { isAdmin, type AppAuth } from './auth/index.js';
 import type { Env } from './env.js';
 import { createHealth, type HealthCheck } from './lib/health.js';
 import { registerMcp, type McpDeps } from './shots/mcp.js';
-import { registerShotRoutes, type RouteDeps } from './shots/routes.js';
+import { registerShotRoutes, routedPath, type RouteDeps } from './shots/routes.js';
 
 export type Check = HealthCheck;
 export type { Person } from '@shots/contract';
@@ -101,7 +101,7 @@ export function buildServer(options: BuildServerOptions): FastifyInstance {
   // own Origin; a missing Origin passes only with `Sec-Fetch-Site: same-origin`. `/api/account/*` checks its own.
   app.addHook('onRequest', async (request, reply) => {
     if (request.method === 'GET' || request.method === 'HEAD' || request.method === 'OPTIONS') return;
-    const path = request.url.split('?')[0]!;
+    const path = routedPath(request);
     if (!path.startsWith('/api/') || path.startsWith('/api/account/')) return;
     // A Bearer key carries no ambient authority; routes take it instead of the cookie, never beside it.
     if (request.headers.authorization !== undefined) return;

@@ -80,6 +80,18 @@ describe('/api/* needs the session or the key', () => {
     // A cookie POST from another origin is still refused before auth.
     expect((await server.inject({ method: 'POST', url: '/api/shots', headers: { cookie, origin: 'https://evil.example.com' }, payload: {} })).statusCode).toBe(403);
   });
+
+  it('a percent-encoded /api path reaches the same route and is refused the same way', async () => {
+    const { server } = app();
+    const anonymous = await server.inject({ method: 'GET', url: '/%61pi/products' });
+    expect(anonymous.statusCode).toBe(401);
+    expect(anonymous.json()).toEqual({ code: 'signed-out' });
+    const foreign = await server.inject({ method: 'POST', url: '/%61pi/shots', headers: { cookie, origin: 'https://evil.example.com' }, payload: {} });
+    expect(foreign.statusCode).toBe(403);
+    expect(foreign.json()).toEqual({ detail: { code: 'invalid-origin', params: {}, source: 'shots' } });
+    // The encoded path is a real route: with the key it answers as the plain one does.
+    expect((await server.inject({ method: 'GET', url: '/%61pi/products', headers: { authorization: `Bearer ${apiKey}` } })).statusCode).toBe(200);
+  });
 });
 
 describe('POST /api/shots', () => {
