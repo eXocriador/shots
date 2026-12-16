@@ -3,7 +3,7 @@
 # the same version, so `run-server` starts without an npm download on every container start.
 # Pinned by digest; a new Playwright version moves this line, `playwright-core` in apps/api/package.json and the
 # CLI below together. No product code, no secrets, no volumes: this image only opens pages.
-FROM mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
+FROM mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
 
 # npm, corepack and yarn go after the install: image scanners find fixable highs in their own dependencies, and
 # run-server needs only node. The OS packages with a fix are upgraded by name.
