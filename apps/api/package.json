@@ -19,7 +19,7 @@
     "pg": "^8.23.1",
     "pino": "^10.4.0",
     "pixelmatch": "^8.0.0",
-    "playwright-core": "1.65.2",
+    "playwright-core": "1.66.0",
     "sharp": "^0.35.6",
     "zod": "^4.6.5"
   },
